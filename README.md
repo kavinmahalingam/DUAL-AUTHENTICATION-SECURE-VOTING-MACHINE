@@ -157,6 +157,41 @@ The overall process is shown below.
 
 <img width="291" height="419" alt="image" src="https://github.com/user-attachments/assets/6908a81a-6d24-4d95-b2e6-983ad4714f30" />
 
+3.3 Module 1: Authentication Unit 
+ 
+3.3.1 RFID Identification 
+The authentication process begins when a voter presents an RFID card to the MFRC522 
+reader. The ESP32 reads the card identifier and searches the saved voter records. 
+If the identifier is not found, the system rejects the card and does not proceed to 
+fingerprint verification. If the identifier is registered, the system displays the associated 
+voter ID and requests a fingerprint. 
+ 
+3.3.2 Voter-Record Storage 
+The ESP32 stores voter identifiers in its Preferences non-volatile storage. The 
+authentication firmware reads the saved records to determine whether a scanned card is 
+registered. 
+For the current prototype, the stored record contains an RFID UID and a voter ID. The 
+fingerprint template mapping is handled by the authentication firmware. The storage 
+design is intended for a small demonstration database, not a secure or scalable voter
+registration system. 
+The authentication program should access the saved records in read-only mode during 
+normal voting. Registration and database maintenance should be performed through a 
+separate, controlled process. 
+ 
+3.3.3 Fingerprint Verification 
+After a registered RFID card is identified, the ESP32 requests a fingerprint scan from 
+the R307 sensor. The sensor searches its enrolled templates and returns a matching 
+template identifier when a match is detected. 
+The ESP32 compares this returned identifier with the expected fingerprint template 
+assigned to the voter record. Authorization is allowed only if the identifiers match. 
+ 
+If the sensor does not detect a fingerprint, returns an unexpected template, or cannot 
+communicate, the authentication sequence should stop without sending the 
+authorization message.
+
+<img width="302" height="479" alt="image" src="https://github.com/user-attachments/assets/f7a985ba-c38c-4187-b47f-c78a8bc35dda" />
+
+
 
 
 
