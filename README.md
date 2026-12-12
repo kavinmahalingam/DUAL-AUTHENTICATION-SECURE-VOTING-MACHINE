@@ -151,6 +151,13 @@ voting process.
 
 <img width="408" height="304" alt="image" src="https://github.com/user-attachments/assets/f77d6f95-80d2-4a29-8d51-00525e15df9f" />
 
+3.2 System Workflow 
+ 
+The overall process is shown below. 
+
+<img width="291" height="419" alt="image" src="https://github.com/user-attachments/assets/6908a81a-6d24-4d95-b2e6-983ad4714f30" />
+
+
 
 
 
