@@ -130,5 +130,24 @@ successful authentication as the only possible operating condition.
 
 SYSTEM DESCRIPTION AND METHODOLOGY 
 
+3.1 System Architecture 
+ 
+The proposed system is divided into two physically separate modules. 
+Module 1 — Authentication Unit 
+ ESP32 microcontroller with MFRC522 RFID reader and registered cards. 
+ R307 fingerprint sensor for biometric verification. 
+ ILI9341 TFT display, status LEDs, buzzer, and cancel button. 
+ ESP32 Preferences storage for registered voter records. 
+ 
+Module 2 — Voting Unit 
+ 
+ STM32F103C8 microcontroller with candidate-selection buttons. 
+ Display for voting status, candidate information, and results. 
+ Candidate-wise vote counting and result management. 
+ 
+The ESP32 sends AUTH through UART only after successful RFID and fingerprint 
+verification. The STM32 receives it through USART1 RX (PA10) and enables the 
+voting process.
+
 
 
