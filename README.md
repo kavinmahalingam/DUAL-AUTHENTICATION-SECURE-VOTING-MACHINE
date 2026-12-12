@@ -149,5 +149,8 @@ The ESP32 sends AUTH through UART only after successful RFID and fingerprint
 verification. The STM32 receives it through USART1 RX (PA10) and enables the 
 voting process.
 
+<img width="408" height="304" alt="image" src="https://github.com/user-attachments/assets/f77d6f95-80d2-4a29-8d51-00525e15df9f" />
+
+
 
 
