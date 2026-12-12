@@ -191,6 +191,19 @@ authorization message.
 
 <img width="302" height="479" alt="image" src="https://github.com/user-attachments/assets/f7a985ba-c38c-4187-b47f-c78a8bc35dda" />
 
+3.3.4 User Feedback 
+The ILI9341 TFT display provides prompts and status information during the 
+authentication process. The intended sequence is: 
+1. Display the welcome message. 
+2. Prompt the voter to scan an RFID card. 
+3. Display the registered voter ID after a successful card check. 
+4. Request fingerprint verification. 
+5. Display the result of fingerprint matching. 
+6. Send authorization only after both checks succeed. 
+ 
+The LEDs and buzzer provide additional status feedback. The exact indication should 
+be consistent for success, rejection, cancellation, and sensor error conditions.
+
 
 
 
