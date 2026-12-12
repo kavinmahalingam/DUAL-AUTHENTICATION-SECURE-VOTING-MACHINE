@@ -128,5 +128,7 @@ does not match, a sensor is unavailable, a user cancels the session, or communic
 fails. These cases must be considered as part of the design rather than treating 
 successful authentication as the only possible operating condition. 
 
+SYSTEM DESCRIPTION AND METHODOLOGY 
+
 
 
